@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — Coursify-FUTO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div id="toast-container"></div>
+
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-box"><img style="width: 40px; height: 40px; border-radius: 5px;" src="nonso-futo.png" alt="">
+        </div>
+        <div class="sidebar-brand">Coursify<span>-FUTO</span></div>
+        <div class="sidebar-tagline">Course Registration</div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Levels</div>
+        <a href="level100.html" class="nav-item">
+          <span class="nav-icon">📚</span> 100 Level
+        </a>
+        <a href="level200.html" class="nav-item">
+          <span class="nav-icon">📚</span> 200 Level
+        </a>
+        <a href="level300.html" class="nav-item">
+          <span class="nav-icon">📚</span> 300 Level
+        </a>
+        <a href="level400.html" class="nav-item">
+          <span class="nav-icon">📚</span> 400 Level
+        </a>
+        <a href="level500.html" class="nav-item">
+          <span class="nav-icon">📚</span> 500 Level
+        </a>
+        <div class="nav-section-label" style="margin-top:auto"></div>
+        <button class="nav-item signout" onclick="signOut()">
+          <span class="nav-icon">🚪</span> Sign Out
+        </button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div class="user-avatar">N</div>
+          <div class="user-info">
+            <div class="user-name">Nonso</div>
+            <div class="user-role">Student</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="main-content">
+      <div class="topbar">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <div class="topbar-title">Dashboard <span>/ Home</span></div>
+        </div>
+        <div class="topbar-right">
+          <div class="session-badge" id="current-date"></div>
+        </div>
+      </div>
+
+      <div class="page-body">
+        <!-- Welcome Banner -->
+        <div class="welcome-banner">
+          <div class="welcome-greeting">Welcome back, <span>Nonso</span> 👋</div>
+          <div class="welcome-sub">Select your level from the sidebar to begin or continue your course registration.
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">🎓</div>
+            <div class="stat-value">5</div>
+            <div class="stat-label">Available Levels</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">📋</div>
+            <div class="stat-value">120</div>
+            <div class="stat-label">Total Courses</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">⚡</div>
+            <div class="stat-value">24</div>
+            <div class="stat-label">Max Units / Semester</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🗓</div>
+            <div class="stat-value" id="session-display">—</div>
+            <div class="stat-label">Current Session</div>
+          </div>
+        </div>
+
+        <!-- Quick Nav -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Quick Registration</div>
+            <span style="font-size:0.8rem;color:var(--text-muted)">Select a level to get started</span>
+          </div>
+          <div class="card-body">
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;">
+              <a href="level100.html" class="btn btn-outline"
+                style="justify-content:flex-start;gap:10px;padding:14px 16px;">
+                <span>📚</span> 100 Level
+              </a>
+              <a href="level200.html" class="btn btn-outline"
+                style="justify-content:flex-start;gap:10px;padding:14px 16px;">
+                <span>📚</span> 200 Level
+              </a>
+              <a href="level300.html" class="btn btn-outline"
+                style="justify-content:flex-start;gap:10px;padding:14px 16px;">
+                <span>📚</span> 300 Level
+              </a>
+              <a href="level400.html" class="btn btn-outline"
+                style="justify-content:flex-start;gap:10px;padding:14px 16px;">
+                <span>📚</span> 400 Level
+              </a>
+              <a href="level500.html" class="btn btn-outline"
+                style="justify-content:flex-start;gap:10px;padding:14px 16px;">
+                <span>📚</span> 500 Level
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notice -->
+        <div
+          style="margin-top:20px;padding:16px 20px;background:var(--secondary-dim);border-radius:var(--radius);border-left:4px solid var(--secondary);font-size:0.875rem;color:var(--primary);">
+          <strong>Note:</strong> Maximum registerable units per semester is <strong>24 units</strong>. Ensure you select
+          your courses carefully before submitting. Registration cannot be reversed here.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+
+</html>

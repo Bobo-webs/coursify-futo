@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>300 Level Registration — Coursify-FUTO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div id="toast-container"></div>
+
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <div class="app-layout">
+    <aside class="sidebar">
+
+      <div class="sidebar-logo">
+        <div class="logo-box">Logo<br>Here</div>
+        <div class="sidebar-brand">Coursify<span>-FUTO</span></div>
+        <div class="sidebar-tagline">Course Registration</div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Levels</div>
+        <a href="level100.html" class="nav-item">
+          <span class="nav-icon">📚</span> 100 Level
+        </a>
+        <a href="level200.html" class="nav-item">
+          <span class="nav-icon">📚</span> 200 Level
+        </a>
+        <a href="level300.html" class="nav-item">
+          <span class="nav-icon">📚</span> 300 Level
+        </a>
+        <a href="level400.html" class="nav-item">
+          <span class="nav-icon">📚</span> 400 Level
+        </a>
+        <a href="level500.html" class="nav-item">
+          <span class="nav-icon">📚</span> 500 Level
+        </a>
+        <div style="flex:1"></div>
+        <button class="nav-item signout" onclick="signOut()">
+          <span class="nav-icon">🚪</span> Sign Out
+        </button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div class="user-avatar">N</div>
+          <div class="user-info">
+            <div class="user-name">Nonso</div>
+            <div class="user-role">Student</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-content">
+      <div class="topbar">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <div class="topbar-title">Course Registration <span>/ 300 Level</span></div>
+        </div>
+        <div class="topbar-right">
+          <div class="session-badge" id="current-date"></div>
+        </div>
+      </div>
+
+      <div class="page-body">
+        <!-- Selection Form -->
+        <div id="selection-form">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">📋 Select Session &amp; Semester</div>
+              <span style="font-size:0.8rem;color:var(--text-muted)">300 Level Courses</span>
+            </div>
+            <div class="card-body">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="academic-session">Academic Session</label>
+                  <select class="form-select" id="academic-session">
+                    <option value="">-- Select Session --</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="semester">Semester</label>
+                  <select class="form-select" id="semester">
+                    <option value="">-- Select Semester --</option>
+                    <option value="Harmattan">Harmattan Semester</option>
+                    <option value="Rain">Rain Semester</option>
+                  </select>
+                </div>
+              </div>
+              <button class="btn btn-primary" id="load-courses-btn">
+                View Available Courses &nbsp;→
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Course Selection Screen -->
+        <div id="course-screen" class="course-screen">
+          <!-- Back Button -->
+          <button class="back-btn" onclick="goBackToForm()">
+            ← Back to Selection
+          </button>
+
+          <!-- Meta info -->
+          <div class="selection-header">
+            <div>
+              <div style="font-size:1.1rem;font-weight:700;color:var(--text);margin-bottom:6px;">Available Courses</div>
+              <div class="selection-meta">
+                <div class="meta-pill" id="meta-level"></div>
+                <div class="meta-pill" id="meta-semester"></div>
+                <div class="meta-pill" id="meta-session"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Unit Tracker -->
+          <div class="unit-tracker">
+            <div>
+              <div class="unit-label">Registered Units</div>
+              <div>
+                <span class="unit-value" id="unit-value">0</span>
+                <span class="unit-max">/ 24 max</span>
+              </div>
+              <div class="unit-bar-wrap">
+                <div class="unit-bar" id="unit-bar" style="width:0%"></div>
+              </div>
+            </div>
+            <div style="text-align:right">
+              <div class="unit-label">Courses Selected</div>
+              <div style="font-size:1.4rem;font-weight:600;color:#fff;" id="course-count">0</div>
+            </div>
+          </div>
+
+          <!-- Course Grid -->
+          <div class="course-grid" id="course-grid"></div>
+
+          <!-- Register Bar -->
+          <div class="register-bar">
+            <div class="register-summary" id="reg-summary">No courses selected yet.</div>
+            <div style="display:flex;gap:10px;">
+              <button class="btn btn-outline" onclick="goBackToForm()">Cancel</button>
+              <button class="btn btn-secondary" onclick="registerCourses()">
+                ✔ Register Courses
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="dashboard.js"></script>
+  <script>
+    initCoursePage(300);
+  </script>
+</body>
+
+</html>
