@@ -1,9 +1,7 @@
-// dashboard.js — Coursify-FUTO (shared for all dashboard pages)
-
 // ── AUTH GUARD ──
 (function () {
   if (!sessionStorage.getItem('cf_user')) {
-    window.location.href = 'login.html';
+    window.location.href = 'index.html';
   }
 })();
 
@@ -30,21 +28,25 @@ function showToast(msg, type = 'info', duration = 3500) {
 function signOut() {
   sessionStorage.removeItem('cf_user');
   showToast('You have been signed out. Goodbye!', 'info', 1500);
-  setTimeout(() => window.location.href = 'login.html', 1500);
+  setTimeout(() => window.location.href = 'index.html', 1500);
 }
 
 // ── ACTIVE NAV ──
 function setActiveNav() {
-  const page = window.location.pathname.split('/').pop();
+  const page = window.location.pathname.split('/').pop() || 'dashboard.html';
   document.querySelectorAll('.nav-item').forEach(item => {
     const href = item.getAttribute('href');
-    if (href && page.includes(href.split('.')[0])) {
+    if (!href) return;
+    const linkPage = href.split('/').pop();
+    if (linkPage === page) {
       item.classList.add('active');
     } else {
       item.classList.remove('active');
     }
   });
 }
+
+setActiveNav(); // ← add this line right here
 
 // ── COURSE DATA ──
 const COURSES = {
@@ -388,11 +390,4 @@ const dateEl = document.getElementById('current-date');
 if (dateEl) {
   const now = new Date();
   dateEl.textContent = now.toLocaleDateString('en-NG', { year: 'numeric', month: 'short', day: 'numeric' });
-}
-
-// ── SESSION DISPLAY (dashboard home only) ──
-const sessionEl = document.getElementById('session-display');
-if (sessionEl) {
-  const yr = new Date().getFullYear();
-  sessionEl.textContent = `${yr}/${yr + 1}`;
 }

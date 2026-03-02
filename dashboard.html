@@ -23,12 +23,18 @@
     <!-- Sidebar -->
     <aside class="sidebar">
       <div class="sidebar-logo">
-        <div class="logo-box"><img style="width: 40px; height: 40px; border-radius: 5px;" src="nonso-futo.png" alt="">
+        <div class="logo-box">
+          <img src="nonso-futo.png" alt="logo">
         </div>
-        <div class="sidebar-brand">Coursify<span>-FUTO</span></div>
-        <div class="sidebar-tagline">Course Registration</div>
+        <div>
+          <div class="sidebar-brand">Coursify<span>-FUTO</span></div>
+          <div class="sidebar-tagline">Course Registration</div>
+        </div>
       </div>
       <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item">
+          <span class="nav-icon">🏠</span> Home
+        </a>
         <div class="nav-section-label">Levels</div>
         <a href="level100.html" class="nav-item">
           <span class="nav-icon">📚</span> 100 Level
@@ -47,7 +53,7 @@
         </a>
         <div class="nav-section-label" style="margin-top:auto"></div>
         <button class="nav-item signout" onclick="signOut()">
-          <span class="nav-icon">🚪</span> Sign Out
+          <span class="nav-icon">⏻</span> Sign Out
         </button>
       </nav>
       <div class="sidebar-footer">
@@ -104,7 +110,7 @@
           </div>
           <div class="stat-card">
             <div class="stat-icon">🗓</div>
-            <div class="stat-value" id="session-display">—</div>
+            <div class="stat-value">2025/2026</div>
             <div class="stat-label">Current Session</div>
           </div>
         </div>
