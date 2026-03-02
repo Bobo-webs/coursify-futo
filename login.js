@@ -24,7 +24,7 @@
   toggleBtn.addEventListener('click', () => {
     const isPass = passwordInput.type === 'password';
     passwordInput.type = isPass ? 'text' : 'password';
-    toggleBtn.textContent = isPass ? '🙈' : '👁';
+    toggleBtn.innerHTML = isPass ? '<i class="fas fa-eye-slash"></i>' : '<i class="fas fa-eye"></i>';
   });
 
   // Login
